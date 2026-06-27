@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { getDraft } from "@/features/issues";
+import { IssueWorkspace } from "@/features/issues/workspace";
 
 interface Props {
   params: Promise<{
@@ -17,5 +18,5 @@ export default async function DraftPage({ params }: Props) {
     notFound();
   }
 
-  return <pre className="text-sm">{JSON.stringify(draft, null, 2)}</pre>;
+  return <IssueWorkspace draft={draft} />;
 }
