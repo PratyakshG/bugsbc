@@ -1,9 +1,8 @@
-import { connectDB } from "@/lib/db";
 import { Member } from "@/models/Member";
 
 type CreateMemberInput = {
   userId: string;
-  displayName: string;
+  displayName?: string | null;
   avatar?: string | null;
 };
 
@@ -12,19 +11,9 @@ export async function createMember({
   displayName,
   avatar,
 }: CreateMemberInput) {
-  await connectDB();
-
-  const existing = await Member.findOne({
-    userId,
-  });
-
-  if (existing) {
-    return existing;
-  }
-
   return Member.create({
     userId,
-    displayName,
+    displayName: displayName ?? "",
     avatar: avatar ?? "",
   });
 }

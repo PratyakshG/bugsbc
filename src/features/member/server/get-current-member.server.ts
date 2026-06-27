@@ -1,7 +1,7 @@
 import { getServerSession } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { Member } from "@/models/Member";
-import { createMember } from "./create-member";
+import { createMember } from "./create-member.server";
 
 export async function getCurrentMember() {
   const session = await getServerSession();
@@ -19,7 +19,8 @@ export async function getCurrentMember() {
   if (!member) {
     member = await createMember({
       userId: session.user.id,
-      image: session.user.image,
+      displayName: session.user.name,
+      avatar: session.user.image,
     });
   }
 

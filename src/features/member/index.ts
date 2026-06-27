@@ -1,4 +1,4 @@
-export * from "./server/get-current-member";
+export * from "./server/get-current-member.server";
 
 // completeOnboarding
 // updateMember

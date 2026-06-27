@@ -1,4 +1,4 @@
-export const SKILLS = [
+export const TECHNOLOGIES = [
   "React",
   "Next.js",
   "TypeScript",
@@ -9,6 +9,7 @@ export const SKILLS = [
   "PostgreSQL",
   "Prisma",
   "Tailwind CSS",
+  "Authentication",
   "Docker",
   "AWS",
   "Python",
@@ -16,4 +17,6 @@ export const SKILLS = [
   "C/C++",
   "Go",
   "Rust",
-];
+] as const;
+
+export type technologies = (typeof TECHNOLOGIES)[number];
