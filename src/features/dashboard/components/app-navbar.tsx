@@ -6,10 +6,10 @@ export function AppNavbar() {
     <header className="flex h-16 items-center border-b px-4">
       <SidebarTrigger />
 
-      <Separator
+      {/* <Separator
         orientation="vertical"
         className="mx-4 h-6"
-      />
+      /> */}
 
       <h1 className="font-medium">Dashboard</h1>
 

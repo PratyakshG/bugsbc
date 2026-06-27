@@ -1,3 +1,5 @@
+"use client";
+
 import { Bell, Bug, Home, Lightbulb, Settings, User } from "lucide-react";
 import type { DashboardNavItem } from "./types";
 

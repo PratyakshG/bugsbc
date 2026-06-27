@@ -24,6 +24,7 @@ export async function initializeDB() {
   if (!cache.promise) {
     cache.promise = mongoose.connect(process.env.MONGODB_URI!, {
       bufferCommands: false,
+      dbName: "bugsbc",
     });
   }
 

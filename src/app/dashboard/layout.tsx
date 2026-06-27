@@ -3,6 +3,7 @@ import { getCurrentMember } from "@/features/member";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 import { redirect } from "next/navigation";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default async function DashboardLayout({
   children,
@@ -17,13 +18,15 @@ export default async function DashboardLayout({
 
   return (
     <SidebarProvider>
-      <AppSidebar member={member} />
+      <TooltipProvider>
+        <AppSidebar member={member} />
 
-      <SidebarInset>
-        <AppNavbar />
+        <SidebarInset>
+          <AppNavbar />
 
-        <main className="flex-1 p-6">{children}</main>
-      </SidebarInset>
+          <main className="flex-1 p-6">{children}</main>
+        </SidebarInset>
+      </TooltipProvider>
     </SidebarProvider>
   );
 }

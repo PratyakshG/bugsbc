@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import {
+  SidebarGroup,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
+  SidebarMenuItem
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
@@ -20,40 +21,41 @@ export function NavMain({ items }: NavMainProps) {
   const pathname = usePathname();
 
   return (
-    <SidebarMenu>
-      {items.map((item) => {
-        const Icon = item.icon;
+    <SidebarGroup>
+      <SidebarMenu>
+        {items.map((item) => {
+          const Icon = item.icon;
 
-        const isActive =
-          pathname === item.href ||
-          (item.href !== "/dashboard" && pathname.startsWith(item.href));
+          const isActive =
+            pathname === item.href ||
+            (item.href !== "/dashboard" && pathname.startsWith(item.href));
 
-        return (
-          <SidebarMenuItem key={item.href}>
-            <SidebarMenuButton
-              asChild
-              isActive={isActive}
-              tooltip={item.title}
-            >
-              <Link
-                href={item.href}
-                className={cn(
-                  "flex items-center gap-2",
-                  item.disabled && "pointer-events-none opacity-50",
-                )}
+          return (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                isActive={isActive}
+                tooltip={item.title}
               >
-                <Icon className="size-4" />
+                <Link
+                  href={item.href}
+                  className={cn(
+                    "flex items-center gap-2 w-full",
+                    item.disabled && "pointer-events-none opacity-50",
+                  )}
+                >
+                  <Icon className="size-4" />
 
-                <span>{item.title}</span>
+                  <span>{item.title}</span>
 
-                {item.badge && (
-                  <span className="ml-auto text-xs">{item.badge}</span>
-                )}
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        );
-      })}
-    </SidebarMenu>
+                  {item.badge && (
+                    <span className="ml-auto text-xs">{item.badge}</span>
+                  )}
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          );
+        })}
+      </SidebarMenu>
+    </SidebarGroup>
   );
 }

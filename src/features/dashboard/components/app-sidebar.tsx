@@ -5,14 +5,14 @@ import {
 } from "@/components/ui/sidebar";
 
 import { siteConfig } from "@/config";
+import { IMember } from "@/models/Member";
+import { Bug } from "lucide-react";
 import {
   dashboardBottomNavigation,
   dashboardMainNavigation,
 } from "../navigation";
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
-import { IMember } from "@/models/Member";
-// import type { I } from "@/features/member/types";
 
 interface AppSidebarProps {
   member: IMember;
@@ -20,12 +20,24 @@ interface AppSidebarProps {
 
 export function AppSidebar({ member }: AppSidebarProps) {
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader className="px-4 py-4">
-        <h2 className="text-lg font-bold">{siteConfig.name}</h2>
+    <Sidebar
+      variant="inset"
+      collapsible="icon"
+    >
+      <SidebarHeader className="p-4">
+        <div className="flex items-center gap-2">
+          <Bug
+            size={22}
+            strokeWidth={1.5}
+            className="shrink-0"
+          />
+          <h2 className="font-medium text-lg group-data-[collapsible=icon]:hidden">
+            {siteConfig.name}
+          </h2>
+        </div>
       </SidebarHeader>
 
-      <SidebarContent className="gap-4">
+      <SidebarContent>
         <NavMain items={dashboardMainNavigation} />
         <NavMain items={dashboardBottomNavigation} />
       </SidebarContent>
